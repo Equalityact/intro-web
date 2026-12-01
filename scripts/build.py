@@ -195,24 +195,42 @@ for index, block in enumerate(COPY["about"], 1):
 about_body = page_hero("about.html", toc=[(b["id"], b["title"]) for b in COPY["about"]])
 about_body += f'<section class="section" data-doc-about><div class="wrap">{about_blocks}</div></section>'
 
+def scene_image(artwork, class_name):
+    if not artwork:
+        return ""
+    return (
+        f'<img class="{class_name}" src="{h(artwork["src"])}" '
+        f'width="{artwork["width"]}" height="{artwork["height"]}" '
+        f'alt="{h(artwork["alt"])}" loading="lazy" decoding="async">'
+    )
+
+
 scene_sections = ""
 scene_tabs = ""
 comparison = COPY["scene_comparison"]
 for scene in COPY["scenes"]:
     sid = scene["id"]
+    artwork = SCENE_ILLUSTRATIONS.get(sid, {})
+    case_artwork = artwork.get("cases", [])
     scene_tabs += f'<button type="button" id="tab-{sid}" role="tab" aria-controls="{sid}" aria-selected="false" tabindex="-1">{prose("span", scene["title"])}</button>'
     cards = ""
     for index, after in enumerate(scene["items"], 1):
+        portrait = scene_image(case_artwork[index - 1], "scene-case-illustration") if index <= len(case_artwork) else ""
         cards += f'''<article class="scene-comparison" aria-labelledby="compare-{sid}-{index}">
-  {prose("h4", after, f'class="scene-case-title" id="compare-{sid}-{index}"')}
+  {prose("h4", after, f'class="scene-case-title" id="compare-{sid}-{index}"')}{portrait}
 </article>'''
+    for index, portrait in enumerate(case_artwork[len(scene["items"]):], len(scene["items"]) + 1):
+        cards += f'<template data-scene-case="compare-{sid}-{index}">{scene_image(portrait, "scene-case-illustration")}</template>'
     card_class = "scene-cards"
     intro_paragraphs = scene.get("paragraphs", [])
+    band = ""
     introduction = ""
     if intro_paragraphs:
-        introduction = f'<div class="scene-area-intro reading"><div class="tag scene-area-band">{prose("span", intro_paragraphs[0])}{prose("span", intro_paragraphs[1], 'class="scene-area-scope"')}</div>{paragraphs(intro_paragraphs[2:])}</div>'
+        band = f'<div class="tag scene-area-band">{prose("span", intro_paragraphs[0])}{prose("span", intro_paragraphs[1], 'class="scene-area-scope"')}</div>'
+        introduction = paragraphs(intro_paragraphs[2:])
     area_title = f'<h3 class="scene-area-title" id="{sid}-title" data-manuscript>{wavy_emphasis(scene["title"])}</h3>'
-    scene_sections += f'<section class="scene-panel" id="{sid}" aria-labelledby="{sid}-title">{area_title}{introduction}<div class="{card_class}">{cards}</div></section>'
+    image = scene_image(artwork, "scene-area-illustration")
+    scene_sections += f'<section class="scene-panel" id="{sid}" aria-labelledby="{sid}-title"><div class="scene-area-heading">{area_title}{band}</div><div class="scene-area-overview"><div class="reading">{introduction}</div>{image}</div><div class="{card_class}">{cards}</div></section>'
 scene_controls = f'<div class="scene-selector" role="tablist" aria-label="일상 장면 선택" hidden>{scene_tabs}</div>'
 scenes_body = page_hero("scenes.html", controls=scene_controls)
 scenes_body += f'''<section class="section" aria-labelledby="comparison-title"><div class="wrap">
@@ -381,11 +399,7 @@ def home_scene_card(scene, index):
     artwork = SCENE_ILLUSTRATIONS.get(scene["id"])
     classes = "scene-card scene-card--illustrated" if artwork else "scene-card"
     glyph = "" if artwork else f'<span class="scene-glyph" aria-hidden="true">{["[ ]", "?", "↔", "="][(index - 1) % 4]}</span>'
-    image = (
-        f'<img class="scene-card-illustration" src="{h(artwork["src"])}" '
-        f'width="{artwork["width"]}" height="{artwork["height"]}" '
-        f'alt="{h(artwork["alt"])}" loading="lazy" decoding="async">'
-    ) if artwork else ""
+    image = scene_image(artwork, "scene-card-illustration")
     return f'<a class="{classes}" href="scenes.html#{scene["id"]}"><div class="scene-top"><span class="scene-index" aria-hidden="true">{index:02d}</span>{glyph}</div>{prose("h3", scene["title"])}{image}</a>'
 
 
@@ -412,7 +426,7 @@ index_body = f'''<section class="hero" aria-labelledby="hero-title"><div class="
 </div><div class="shape-panel"><span class="eq" aria-hidden="true">=</span>{prose("p", HOME["grounds_title"], 'class="shape-caption"')}</div></div>
 <a class="hero-scroll" href="#summary-title" aria-label="다음 섹션으로 이동"><svg viewBox="0 0 48 64" aria-hidden="true" focusable="false"><path d="M24 4v52M7 39l17 17 17-17"/></svg></a></section>
 <section class="section" aria-labelledby="summary-title"><div class="wrap">{prose("h2", HOME["summary_title"], 'class="section-title" id="summary-title"')}<div class="pillars">{pillars}</div><div class="section-foot summary-more">{prose("p", HOME["summary_note"], 'class="caption"')}<a class="btn purple" href="about.html">더 알아보기 <span class="arrow" aria-hidden="true">→</span></a></div></div></section>
-<section class="section purple-soft" aria-labelledby="scenes-title"><div class="wrap">{prose("h2", PAGES[1][2], 'class="section-title" id="scenes-title"')}<div class="scene-grid">{scene_cards}</div></div></section>
+<section class="section home-scenes" aria-labelledby="scenes-title"><div class="wrap">{prose("h2", PAGES[1][2], 'class="section-title" id="scenes-title"')}<div class="scene-grid">{scene_cards}</div></div></section>
 <section class="section" aria-labelledby="stats-title"><div class="wrap">{prose("h2", HOME["stats_title"], 'class="section-title" id="stats-title"')}
 {stats_content}
 <div class="section-foot"><a class="text-link" href="why.html">{prose("span", HOME["stats_link_label"])} <span aria-hidden="true">→</span></a></div></div></section>

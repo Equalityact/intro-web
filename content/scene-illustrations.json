@@ -3,24 +3,56 @@
     "src": "/assets/images/scenes/work.jpeg",
     "width": 5147,
     "height": 3105,
-    "alt": "여러 동료가 함께 회의하고 일하는 사무실"
+    "alt": "여러 동료가 함께 회의하고 일하는 사무실",
+    "cases": [
+      { "src": "/assets/images/scenes/work-cases/1.png", "width": 788, "height": 1187, "alt": "안경을 쓰고 책을 읽는 인물" },
+      { "src": "/assets/images/scenes/work-cases/2.png", "width": 976, "height": 1103, "alt": "청소 도구와 수레를 든 인물" },
+      { "src": "/assets/images/scenes/work-cases/3.png", "width": 634, "height": 881, "alt": "검은 모자를 쓰고 노트북을 보는 인물" },
+      { "src": "/assets/images/scenes/work-cases/4.png", "width": 1175, "height": 1091, "alt": "휠체어에 앉아 손을 드는 인물" },
+      { "src": "/assets/images/scenes/work-cases/5.png", "width": 1034, "height": 1273, "alt": "줄무늬 옷을 입고 노트북을 사용하는 인물" },
+      { "src": "/assets/images/scenes/work-cases/6.png", "width": 754, "height": 1273, "alt": "의자에 앉아 서류를 든 인물" }
+    ]
   },
   "school": {
     "src": "/assets/images/scenes/school.jpeg",
     "width": 5147,
     "height": 3105,
-    "alt": "휠체어 이용자를 포함한 아이들이 함께 노는 운동장"
+    "alt": "휠체어 이용자를 포함한 아이들이 함께 노는 운동장",
+    "cases": [
+      { "src": "/assets/images/scenes/school-cases/1.png", "width": 710, "height": 915, "alt": "웃는 얼굴이 그려진 보라색 티셔츠를 입은 인물" },
+      { "src": "/assets/images/scenes/school-cases/2.png", "width": 868, "height": 1073, "alt": "초록색 모자를 쓰고 휠체어에 앉은 인물" },
+      { "src": "/assets/images/scenes/school-cases/3.png", "width": 1258, "height": 1118, "alt": "빨간 모자와 노란 티셔츠를 입고 달리는 인물" },
+      { "src": "/assets/images/scenes/school-cases/4.png", "width": 1031, "height": 1503, "alt": "붉은 모자와 티셔츠를 입고 한 팔을 뻗은 인물" },
+      { "src": "/assets/images/scenes/school-cases/5.png", "width": 989, "height": 557, "alt": "파란 옷을 입고 그네를 타는 인물" }
+    ]
   },
   "service": {
     "src": "/assets/images/scenes/service.jpeg",
     "width": 5147,
     "height": 3105,
-    "alt": "어린이와 여러 손님이 함께 이용하는 카페"
+    "alt": "어린이와 여러 손님이 함께 이용하는 카페",
+    "cases": [
+      { "src": "/assets/images/scenes/service-cases/1.png", "width": 467, "height": 879, "alt": "카페 테이블에 앉아 컵을 든 초록색 옷의 인물" },
+      { "src": "/assets/images/scenes/service-cases/2.png", "width": 1281, "height": 1979, "alt": "지팡이를 들고 안내견과 함께 있는 인물" },
+      { "src": "/assets/images/scenes/service-cases/3.png", "width": 787, "height": 1876, "alt": "웃는 얼굴이 그려진 주황색 조끼를 입은 인물" },
+      { "src": "/assets/images/scenes/service-cases/4.png", "width": 501, "height": 977, "alt": "검은 모자와 분홍색 옷을 입고 카페에 앉은 인물" },
+      { "src": "/assets/images/scenes/service-cases/5.png", "width": 831, "height": 1096, "alt": "흰 모자와 검은 앞치마를 입고 일하는 인물" },
+      { "src": "/assets/images/scenes/service-cases/6.png", "width": 766, "height": 1058, "alt": "파란 옷과 노란 신발을 신고 웃는 어린이" },
+      { "src": "/assets/images/scenes/service-cases/7.png", "width": 555, "height": 871, "alt": "하늘색 옷을 입고 노란 의자에 앉은 인물" }
+    ]
   },
   "public": {
     "src": "/assets/images/scenes/public.jpg",
     "width": 5147,
     "height": 3105,
-    "alt": "다양한 시민이 안내를 받는 민원실"
+    "alt": "다양한 시민이 안내를 받는 민원실",
+    "cases": [
+      { "src": "/assets/images/scenes/public-cases/1.png", "width": 923, "height": 1370, "alt": "민원 창구에서 서류를 들고 안내하는 인물" },
+      { "src": "/assets/images/scenes/public-cases/2.png", "width": 1220, "height": 1888, "alt": "말풍선 옆에서 서류를 내미는 인물" },
+      { "src": "/assets/images/scenes/public-cases/3.png", "width": 462, "height": 1268, "alt": "주황색 옷을 입고 대기석에 앉은 인물" },
+      { "src": "/assets/images/scenes/public-cases/4.png", "width": 628, "height": 1261, "alt": "대기석에 앉아 지팡이를 잡고 있는 인물" },
+      { "src": "/assets/images/scenes/public-cases/5.png", "width": 748, "height": 1803, "alt": "말풍선 옆에서 서류를 들고 손을 들어 설명하는 인물" },
+      { "src": "/assets/images/scenes/public-cases/6.png", "width": 398, "height": 1142, "alt": "물방울무늬 옷을 입고 두 손을 모은 인물" }
+    ]
   }
 }

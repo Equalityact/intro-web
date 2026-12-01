@@ -141,37 +141,82 @@
     const host = $('[data-doc-scenes]'), selector = $('.scene-selector'); if(!host || !selector) return;
     const fragment = document.createDocumentFragment(), tabs = document.createDocumentFragment();
     const current = $('[aria-selected="true"]',selector)?.getAttribute('aria-controls');
+    const illustrations = new Map($$('.scene-area-illustration', host).map(image => [image.closest('.scene-panel').id, image]));
+    const caseIllustrations = new Map($$('.scene-case-illustration', host).map(image => [image.closest('.scene-comparison').getAttribute('aria-labelledby'), image]));
+    const additionalIllustrations = $$('template[data-scene-case]', host);
+    for (const template of additionalIllustrations) {
+      caseIllustrations.set(template.dataset.sceneCase, template.content.firstElementChild.cloneNode(true));
+    }
     data.blocks.forEach((area,index) => {
       const tab = elem('button','',area.title);tab.type='button';tab.id=`tab-${area.id}`;tab.setAttribute('role','tab');tab.setAttribute('aria-controls',area.id);tab.setAttribute('aria-selected','false');tab.tabIndex=-1;tabs.append(tab);
-      const panel = elem('section','scene-panel');panel.id=area.id;panel.setAttribute('aria-labelledby',`${area.id}-title`);panel.append(heading('h3',area.title,'scene-area-title',`${area.id}-title`));
+      const panel = elem('section','scene-panel');panel.id=area.id;panel.setAttribute('aria-labelledby',`${area.id}-title`);
+      const overview = elem('div','scene-area-overview');
+      const overviewCopy = elem('div','reading');
+      const areaHeading = elem('div','scene-area-heading');
+      const title = heading('h3',area.title,'scene-area-title',`${area.id}-title`);
+      areaHeading.append(title);
+      overview.append(overviewCopy);
+      const illustration = illustrations.get(area.id);
+      if (illustration) overview.append(illustration);
+      panel.append(areaHeading, overview);
       {
         const mark=elem('span','reading-highlight reading-highlight--pink',area.title);mark.setAttribute('data-underline','');
         mark.append(svgPath('0 0 300 14','M 2 8 C 22 -1 38 17 57 8 S 91 -1 111 8 S 145 17 166 8 S 201 -1 222 8 S 262 17 298 5'));
-        panel.firstElementChild.replaceChildren(mark);
+        title.replaceChildren(mark);
       }
       if(area.paragraphs.length){
-        const intro=elem('div','scene-area-intro reading');
         const [first,...rest]=area.paragraphs;
         if(first.text.endsWith(' 영역') && rest.length){
           const band=elem('div','tag scene-area-band');
-          band.append(addRuns(elem('span'),first.text,first.links),addRuns(elem('span','scene-area-scope'),rest[0].text,rest[0].links));
-          intro.append(band);paras(intro,rest.slice(1));
+          const scope = addRuns(elem('span','scene-area-scope'),rest[0].text,rest[0].links);
+          band.append(addRuns(elem('span'),first.text,first.links),scope);
+          areaHeading.append(band);paras(overviewCopy,rest.slice(1));
         }
-        else paras(intro,area.paragraphs);
-        panel.append(intro);
+        else paras(overviewCopy,area.paragraphs);
       }
       const cards=elem('div','scene-cards');
       area.children.forEach((item,at) => {
         const hasDetails=item.paragraphs.length>0;
         const article = elem(hasDetails?'details':'article',`scene-comparison${hasDetails?' scene-case-disclosure':''}`); const id=`compare-${area.id}-${at+1}`;article.setAttribute('aria-labelledby',id);
         const title=heading('h4',item.title,'scene-case-title',id);
+        const portrait = caseIllustrations.get(id);
         if(hasDetails){
           const summary=elem('summary','scene-case-toggle');const toggle=elem('span','scene-case-icon');toggle.setAttribute('aria-hidden','true');summary.append(title,toggle);
-          article.append(summary,paras(elem('div','scene-case-copy reading'),item.paragraphs));
-        }else article.append(title);
+          const copy = paras(elem('div','scene-case-copy reading'),item.paragraphs);
+          const opening = copy.firstElementChild;
+          const quote = opening?.textContent.match(/^(?:“[^”\n]+”|"[^"\n]+["'”])/u)?.[0];
+          if (quote && opening.matches('p')) {
+            const range = document.createRange();
+            range.setStart(opening, 0);
+            const textNodes = document.createTreeWalker(opening, NodeFilter.SHOW_TEXT);
+            let remaining = quote.length;
+            for (let node = textNodes.nextNode(); node; node = textNodes.nextNode()) {
+              if (remaining <= node.length) {
+                range.setEnd(node, remaining);
+                break;
+              }
+              remaining -= node.length;
+            }
+            const emphasis = elem('strong');
+            emphasis.append(range.extractContents());
+            opening.prepend(emphasis);
+          }
+          if (portrait) {
+            const avatar = portrait.cloneNode();
+            avatar.className = 'scene-case-avatar';
+            avatar.alt = '';
+            summary.prepend(avatar);
+            const body = elem('div','scene-case-body');
+            body.append(copy, portrait);
+            article.append(summary, body);
+          } else article.append(summary, copy);
+        }else {
+          article.append(title);
+          if (portrait) article.append(portrait);
+        }
         cards.append(article);
       });panel.append(cards);fragment.append(panel);
-    });host.replaceChildren(fragment);selector.replaceChildren(tabs);
+    });host.replaceChildren(fragment, ...additionalIllustrations);selector.replaceChildren(tabs);
     document.dispatchEvent(new CustomEvent('manuscript:scenes',{detail:{selected:current}}));
   }
   function sliced(item, start, end) {
