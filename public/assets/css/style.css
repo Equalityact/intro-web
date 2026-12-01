@@ -412,7 +412,13 @@ button:disabled { cursor: default; opacity: .45; }
   .scene-case-toggle:has(> .scene-case-avatar), .scene-cards > article:has(> .scene-case-illustration) { gap: 12px; padding: 16px; }
   .scene-comparison > .scene-case-copy { padding: 24px 20px; }
   .scene-case-body { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 20px; }
-  .scene-case-body > .scene-case-illustration { grid-row: 1; max-height: 320px; }
+  .scene-case-body > .scene-case-illustration {
+    grid-row: 1;
+    width: min(100%, 264px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
 }
 .comparison-grid { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .comparison-box { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 24px; border-radius: var(--radius-lg); background: var(--color-canvas); }
