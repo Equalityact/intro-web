@@ -12,6 +12,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 COPY = json.loads((ROOT / "content/manuscript.json").read_text(encoding="utf-8"))
 PAGES = COPY["pages"]
 HOME = COPY["home"]
+SCENE_ILLUSTRATIONS = json.loads((ROOT / "content/scene-illustrations.json").read_text(encoding="utf-8"))
 LINKS = COPY["links"]
 EXT = 'target="_blank" rel="noopener noreferrer"'
 h = escape
@@ -376,7 +377,19 @@ resources_body += f'''<section class="section" id="library"><div class="wrap"><u
 </tbody></table></div></section>'''
 
 pillars = "".join(f'<article class="pillar"><div class="role" aria-hidden="true">{index:02d}</div>{prose("h3", title)}{prose("p", body)}</article>' for index, (title, body) in enumerate(HOME["pillars"], 1))
-scene_cards = "".join(f'<a class="scene-card" href="scenes.html#{scene["id"]}"><div class="scene-top"><span class="scene-index" aria-hidden="true">{index:02d}</span><span class="scene-glyph" aria-hidden="true">{glyph}</span></div>{prose("h3", scene["title"])}</a>' for index, (scene, glyph) in enumerate(zip(COPY["scenes"], ["[ ]", "?", "↔", "="]), 1))
+def home_scene_card(scene, index):
+    artwork = SCENE_ILLUSTRATIONS.get(scene["id"])
+    classes = "scene-card scene-card--illustrated" if artwork else "scene-card"
+    glyph = "" if artwork else f'<span class="scene-glyph" aria-hidden="true">{["[ ]", "?", "↔", "="][(index - 1) % 4]}</span>'
+    image = (
+        f'<img class="scene-card-illustration" src="{h(artwork["src"])}" '
+        f'width="{artwork["width"]}" height="{artwork["height"]}" '
+        f'alt="{h(artwork["alt"])}" loading="lazy" decoding="async">'
+    ) if artwork else ""
+    return f'<a class="{classes}" href="scenes.html#{scene["id"]}"><div class="scene-top"><span class="scene-index" aria-hidden="true">{index:02d}</span>{glyph}</div>{prose("h3", scene["title"])}{image}</a>'
+
+
+scene_cards = "".join(home_scene_card(scene, index) for index, scene in enumerate(COPY["scenes"], 1))
 if " ".join(HOME["slogan_lines"]) != HOME["slogan"]:
     raise ValueError("Hero line breaks must preserve the approved slogan")
 slogan_lines = " ".join(

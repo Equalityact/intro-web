@@ -1,0 +1,26 @@
+{
+  "work": {
+    "src": "/assets/images/scenes/work.jpeg",
+    "width": 5147,
+    "height": 3105,
+    "alt": "여러 동료가 함께 회의하고 일하는 사무실"
+  },
+  "school": {
+    "src": "/assets/images/scenes/school.jpeg",
+    "width": 5147,
+    "height": 3105,
+    "alt": "휠체어 이용자를 포함한 아이들이 함께 노는 운동장"
+  },
+  "service": {
+    "src": "/assets/images/scenes/service.jpeg",
+    "width": 5147,
+    "height": 3105,
+    "alt": "어린이와 여러 손님이 함께 이용하는 카페"
+  },
+  "public": {
+    "src": "/assets/images/scenes/public.jpg",
+    "width": 5147,
+    "height": 3105,
+    "alt": "다양한 시민이 안내를 받는 민원실"
+  }
+}

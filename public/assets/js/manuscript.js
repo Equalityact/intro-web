@@ -411,7 +411,24 @@
     if(page==='index') {
       homeTimeline(data.periods);
       questions(data.questions,true);
-      const host=$('.scene-grid');if(host){const fragment=document.createDocumentFragment();data.pages.scenes.blocks.forEach((item,index)=>{const a=elem('a','scene-card');a.href=`scenes.html#${item.id}`;const top=elem('div','scene-top');top.append(elem('span','scene-index',String(index+1).padStart(2,'0')),elem('span','scene-glyph',['[ ]','?','↔','='][index%4]));a.append(top,heading('h3',item.title));fragment.append(a);});host.replaceChildren(fragment);}
+      const host=$('.scene-grid');if(host){
+        // Keep the supplied illustrations when Google Docs replaces the card text/order.
+        const existing=new Map($$('a.scene-card',host).map(a=>[a.hash.slice(1),$('img.scene-card-illustration',a)]));
+        const fragment=document.createDocumentFragment();
+        data.pages.scenes.blocks.forEach((item,index)=>{
+          const a=elem('a','scene-card');a.href=`scenes.html#${item.id}`;
+          const artwork=data.sceneIllustrations?.[item.id];
+          let image=existing.get(item.id)?.cloneNode(true);
+          if(artwork && /^\/assets\/images\/scenes\/[a-z-]+\.(?:jpe?g|png|webp)$/.test(artwork.src) && Number.isInteger(artwork.width) && artwork.width>0 && Number.isInteger(artwork.height) && artwork.height>0){
+            image=elem('img','scene-card-illustration');image.src=artwork.src;image.width=artwork.width;image.height=artwork.height;image.alt=artwork.alt||item.title;image.loading='lazy';image.decoding='async';
+          }
+          const top=elem('div','scene-top');const number=elem('span','scene-index',String(index+1).padStart(2,'0'));number.setAttribute('aria-hidden','true');top.append(number);
+          if(!image)top.append(elem('span','scene-glyph',['[ ]','?','↔','='][index%4]));
+          a.append(top,heading('h3',item.title));
+          if(image){a.classList.add('scene-card--illustrated');a.append(image);}
+          fragment.append(a);
+        });host.replaceChildren(fragment);
+      }
     }
     information(data.info);mainPage(data.pages.home);effects(document);
     document.dispatchEvent(new Event('manuscript:updated'));
