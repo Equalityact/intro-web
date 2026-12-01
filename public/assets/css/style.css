@@ -251,6 +251,7 @@ button:disabled { cursor: default; opacity: .45; }
 .block:first-child { padding-top: 0; border-top: 0; }
 .block:last-child { padding-bottom: 0; }
 .block-head .num { display: block; margin-bottom: 16px; color: var(--color-purple); font-size: 14px; font-weight: 500; }
+[data-doc-about] .block-body p .reading-highlight--straight { background-size: 100% .24em; transition: none; }
 .block-head h2 { font-size: 36px; text-wrap: balance; white-space: pre-line; }
 .block-body { min-width: 0; max-width: var(--reading-max); }
 .block-body > .visual { margin-top: var(--space-5); }

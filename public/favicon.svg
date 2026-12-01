@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" fill="#7056BE"/>
-  <path d="M64 88h128v24H64zm0 56h128v24H64z" fill="#FFFFFF"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fcd783;
+      }
+
+      .cls-2 {
+        fill: #7056be;
+      }
+
+      .cls-3 {
+        fill: #f375b5;
+      }
+    </style>
+  </defs>
+  <circle class="cls-3" cx="8.87" cy="11.7" r="8.78"/>
+  <rect class="cls-2" x="8.44" y="11.52" width="17.56" height="17.56"/>
+  <polyline class="cls-1" points="24.78 5.16 31.91 19.42 17.65 19.42"/>
 </svg>
