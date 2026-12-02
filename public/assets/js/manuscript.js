@@ -434,9 +434,24 @@
       });
     }
     if(fields.name){$$('.wordmark > span,.footer-name').forEach(node=>node.textContent=fields.name);const title=$('.page-hero h1')?.textContent;document.title=page==='index'?fields.name:`${title} · ${fields.name}`;}
-    if(fields.slogan && $('#hero-title')) {
-      const lines=fields.slogan.split('\n').filter(Boolean);const node=$('#hero-title'),fragment=document.createDocumentFragment();
-      lines.forEach((line,index)=>{const span=elem('span','hero-title-line');if(index===lines.length-1){const mark=elem('mark','reading-highlight reading-highlight--pink',line);mark.setAttribute('data-underline','');mark.append(svgPath('0 0 300 14','M 2 8 C 22 -1 38 17 57 8 S 91 -1 111 8 S 145 17 166 8 S 201 -1 222 8 S 262 17 298 5'));span.append(mark);}else span.textContent=line;fragment.append(span,document.createTextNode(' '));});node.replaceChildren(fragment);
+    const heroTitle = $('#hero-title');
+    if (fields.slogan && heroTitle) {
+      const lines = fields.slogan.split('\n').filter(Boolean);
+      const currentLines = $$('.hero-title-line', heroTitle).map(line => line.textContent);
+      if (lines.length && (lines.length !== currentLines.length || lines.some((line, index) => line !== currentLines[index]))) {
+        const fragment = document.createDocumentFragment();
+        lines.forEach((line, index) => {
+          const span = elem('span', 'hero-title-line');
+          if (index === lines.length - 1) {
+            const mark = elem('mark', 'reading-highlight reading-highlight--pink', line);
+            mark.setAttribute('data-underline', '');
+            mark.append(svgPath('0 0 300 14', 'M 2 8 C 22 -1 38 17 57 8 S 91 -1 111 8 S 145 17 166 8 S 201 -1 222 8 S 262 17 298 5'));
+            span.append(mark);
+          } else span.textContent = line;
+          fragment.append(span, document.createTextNode(' '));
+        });
+        heroTitle.replaceChildren(fragment);
+      }
     }
     const pillars=data.blocks.find(block=>block.title==='메인 카드');
     if(pillars && $('.pillars')){const fragment=document.createDocumentFragment();pillars.children.forEach((item,index)=>{const article=elem('article','pillar');article.append(elem('div','role',String(index+1).padStart(2,'0')),heading('h3',item.title.replace(/^평등의 기준을\s+세우는 법$/, '평등의 기준을\n세우는 법').replace(/^차별 없는 사회,\s*/, '차별 없는 사회,\n')));paras(article,item.paragraphs);fragment.append(article);});$('.pillars').replaceChildren(fragment);}
