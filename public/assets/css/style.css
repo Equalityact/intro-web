@@ -292,7 +292,10 @@ button:disabled { cursor: default; opacity: .45; }
 .pillar:nth-child(3) .role::before { content: ""; position: absolute; z-index: -1; top: -4px; left: -8px; width: 84px; height: 76px; background: var(--color-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .pillar h3 { font-size: 26px; text-wrap: balance; white-space: pre-line; }
 .area-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.area-list li { display: flex; flex-direction: column; padding: var(--space-5); border: var(--border-component); border-radius: var(--radius-lg); }
+.area-list li { display: flex; flex-direction: column; border: var(--border-component); border-radius: var(--radius-lg); }
+.area-list li:not(:has(> a)), .area-list li > a { padding: var(--space-5); }
+.area-list li > a { display: flex; flex: 1; flex-direction: column; text-decoration: none; }
+.area-list li > a:hover b, .area-list li > a:focus-visible b { text-decoration: underline; text-underline-offset: .15em; }
 .area-list b { display: block; margin-bottom: 8px; font-family: var(--font-title); font-size: 24px; font-weight: 600; line-height: 1.4; }
 .area-list span { display: block; }
 .area-list .area-description { margin-bottom: 16px; }

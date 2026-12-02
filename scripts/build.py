@@ -171,11 +171,12 @@ def layout(filename, title, description, body):
 
 
 def areas_html():
+    destinations = {"고용 영역": "work", "교육 영역": "school", "재화·용역 영역": "service", "행정서비스 영역": "public"}
     cards = ""
     for line in COPY["about"][3]["paragraphs"][1:]:
         match = re.fullmatch(r"(.+?) : (.+) \((.+)\)", line)
         name, description, area = match.groups()
-        cards += f'<li>{prose("b", name)}{prose("span", description, "class=\"area-description\"")}{prose("span", area, "class=\"tag\"")}</li>'
+        cards += f'<li><a href="scenes.html#{destinations[area]}">{prose("b", name)}{prose("span", description, "class=\"area-description\"")}{prose("span", area, "class=\"tag\"")}</a></li>'
     return f'<ul class="area-list visual">{cards}</ul>'
 
 

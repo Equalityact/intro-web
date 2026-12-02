@@ -3,11 +3,12 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+  const normal = text => text.replace(/\s+/g, '');
   const aboutHighlights = new Map($$('[data-doc-about] .block-body p > .reading-highlight').map(mark => [mark.closest('article').id, mark]));
+  const areaDestinations = new Map($$('[data-doc-about] .area-list a').map(anchor => [normal($('.tag', anchor).textContent), anchor.getAttribute('href')]));
   const whyHighlights = new Map($$('#main > section[data-body-highlight]').map(section => [section.id, section.dataset.bodyHighlight]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let inFlight = false, previous = '', decoration = [];
-  const normal = text => text.replace(/\s+/g, '');
   const elem = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -140,7 +141,12 @@
           const match=p.text.match(/^(.+?)\s*:\s*(.+)\s+\(([^)]+)\)$/);
           if(match){
             if(!list){list=elem('ul','area-list visual');body.append(list);}
-            const li=elem('li');li.append(elem('b','',match[1]),elem('span','area-description',match[2]),elem('span','tag',match[3]));list.append(li);
+            const li = elem('li');
+            const destination = areaDestinations.get(normal(match[3]));
+            const card = destination ? elem('a') : li;
+            if (destination) { card.href = destination; li.append(card); }
+            card.append(elem('b','',match[1]), elem('span','area-description',match[2]), elem('span','tag',match[3]));
+            list.append(li);
           }else {list=null;body.append(paragraph(p));}
         });
       } else paras(body,block.paragraphs);
