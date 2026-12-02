@@ -168,15 +168,15 @@
     data.blocks.forEach((area,index) => {
       const tab = elem('button','',area.title);tab.type='button';tab.id=`tab-${area.id}`;tab.setAttribute('role','tab');tab.setAttribute('aria-controls',area.id);tab.setAttribute('aria-selected','false');tab.tabIndex=-1;tabs.append(tab);
       const panel = elem('section','scene-panel');panel.id=area.id;panel.setAttribute('aria-labelledby',`${area.id}-title`);
-      const overview = elem('div','scene-area-overview');
       const overviewCopy = elem('div','reading');
       const areaHeading = elem('div','scene-area-heading');
       const title = heading('h3',area.title,'scene-area-title',`${area.id}-title`);
       areaHeading.append(title);
-      overview.append(overviewCopy);
       const illustration = illustrations.get(area.id);
-      if (illustration) overview.append(illustration);
-      panel.append(areaHeading, overview);
+      if (illustration) panel.append(illustration);
+      const areaDetails = elem('div','scene-area-details');
+      areaDetails.append(areaHeading, overviewCopy);
+      panel.append(areaDetails);
       {
         const mark=elem('span','reading-highlight reading-highlight--pink',area.title);mark.setAttribute('data-underline','');
         mark.append(svgPath('0 0 300 14','M 2 8 C 22 -1 38 17 57 8 S 91 -1 111 8 S 145 17 166 8 S 201 -1 222 8 S 262 17 298 5'));

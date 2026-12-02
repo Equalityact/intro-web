@@ -231,7 +231,7 @@ for scene in COPY["scenes"]:
         introduction = paragraphs(intro_paragraphs[2:])
     area_title = f'<h3 class="scene-area-title" id="{sid}-title" data-manuscript>{wavy_emphasis(scene["title"])}</h3>'
     image = scene_image(artwork, "scene-area-illustration")
-    scene_sections += f'<section class="scene-panel" id="{sid}" aria-labelledby="{sid}-title"><div class="scene-area-heading">{area_title}{band}</div><div class="scene-area-overview"><div class="reading">{introduction}</div>{image}</div><div class="{card_class}">{cards}</div></section>'
+    scene_sections += f'<section class="scene-panel" id="{sid}" aria-labelledby="{sid}-title">{image}<div class="scene-area-details"><div class="scene-area-heading">{area_title}{band}</div><div class="reading">{introduction}</div></div><div class="{card_class}">{cards}</div></section>'
 scene_controls = f'<div class="scene-selector" role="tablist" aria-label="일상 장면 선택" hidden>{scene_tabs}</div>'
 scenes_body = page_hero("scenes.html", controls=scene_controls)
 scenes_body += f'''<section class="section" aria-labelledby="comparison-title"><div class="wrap">
