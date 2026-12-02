@@ -292,8 +292,18 @@ def why_photo(block):
     return f'<figure class="why-photo"><img src="{h(photo["src"])}" width="{photo["width"]}" height="{photo["height"]}" alt="{h(photo["caption"])}" loading="lazy" decoding="async">{caption}</figure>'
 
 
+def highlighted_why_paragraph(value, phrase):
+    rendered = prose("p", value)
+    if phrase and phrase in value:
+        text = h(phrase)
+        return rendered.replace(text, f'<span class="reading-highlight reading-highlight--yellow reading-highlight--straight">{text}</span>', 1)
+    return rendered
+
+
 why_sections = ""
 for index, block in enumerate(COPY["why"]):
+    phrase = block.get("highlight", "")
+    highlight_attr = f' data-body-highlight="{h(phrase)}"' if phrase else ""
     title = prose("h2", block["title"], f'class="section-title" id="{block["id"]}-title"')
     body = f'<div class="reading">{paragraphs(block["paragraphs"])}</div>'
     if index == 0:
@@ -305,10 +315,11 @@ for index, block in enumerate(COPY["why"]):
         callout_body = callout_body.replace(h(body_link["text"]), f'<a href="{h(body_link["url"])}" {EXT}>{h(body_link["text"])}</a>', 1)
         callout = f'<div class="callout purple visual">{prose("strong", block["callout"]["title"])}{callout_body}</div>'
         body = f'''<div class="why-layout"><div class="why-heading">{title}</div>
-<div class="why-content reading">{prose("p", block["paragraphs"][0])}{callout}{prose("p", block["paragraphs"][1])}<p><a class="text-link" href="qna.html#q1">{prose("span", block["question_link"])}</a></p></div></div>'''
+<div class="why-content reading">{highlighted_why_paragraph(block["paragraphs"][0], phrase)}{callout}{prose("p", block["paragraphs"][1])}<p><a class="text-link" href="qna.html#q1">{prose("span", block["question_link"])}</a></p></div></div>'''
     elif index == 2:
         closing = COPY["why_closing"]
-        global_paragraphs = emphasised_paragraph(block["paragraphs"][0], block["emphasis"]) + paragraphs(block["paragraphs"][1:])
+        emphasis = h(block["emphasis"])
+        global_paragraphs = highlighted_why_paragraph(block["paragraphs"][0], phrase).replace(emphasis, f'<strong>{emphasis}</strong>', 1) + paragraphs(block["paragraphs"][1:])
         body = f'''<div class="why-layout"><div class="why-heading">{title}{recommendation_card(False)}</div>
 <div class="why-content reading">{global_paragraphs}</div></div>
 <div class="callout section-content why-closing">{prose("p", closing["title"], 'class="callout-title"')}{prose("p", closing["body"])}</div>'''
@@ -319,7 +330,7 @@ for index, block in enumerate(COPY["why"]):
         body = body.replace('<div class="callout section-content why-closing">', photo + '<div class="callout section-content why-closing">')
     else:
         body += photo
-    why_sections += f'<section class="section{" soft" if index == 1 else ""}" id="{block["id"]}" aria-labelledby="{block["id"]}-title"><div class="wrap">{body}</div></section>'
+    why_sections += f'<section class="section{" soft" if index == 1 else ""}" id="{block["id"]}" aria-labelledby="{block["id"]}-title"{highlight_attr}><div class="wrap">{body}</div></section>'
 why_body = page_hero("why.html", toc=[(b["id"], b["label"]) for b in COPY["why"]]) + why_sections
 
 
@@ -420,10 +431,10 @@ home_timeline = "".join(
     f'<li class="home-timeline-step"><a href="timeline.html#{period["id"]}">{prose("span", period.get("years", ""), 'class="home-timeline-years"')}{prose("h3", period["title"])}<ul>{"".join("<li>" + prose("h4", line) + "</li>" for item in period["items"] for line in home_event_title(item).splitlines())}</ul></a></li>'
     for period in COPY["timeline"]
 )
-index_body = f'''<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid"><div>
+index_body = f'''<section class="hero" aria-labelledby="hero-title"><div class="wrap">
   <h1 id="hero-title" data-manuscript>{slogan_lines}</h1>
   {prose("p", HOME["description"], 'class="hero-lead"')}
-</div><div class="shape-panel"><span class="eq" aria-hidden="true">=</span>{prose("p", HOME["grounds_title"], 'class="shape-caption"')}</div></div>
+</div>
 <a class="hero-scroll" href="#summary-title" aria-label="다음 섹션으로 이동"><svg viewBox="0 0 48 64" aria-hidden="true" focusable="false"><path d="M24 4v52M7 39l17 17 17-17"/></svg></a></section>
 <section class="section" aria-labelledby="summary-title"><div class="wrap">{prose("h2", HOME["summary_title"], 'class="section-title" id="summary-title"')}<div class="pillars">{pillars}</div><div class="section-foot summary-more">{prose("p", HOME["summary_note"], 'class="caption"')}<a class="btn purple" href="about.html">더 알아보기 <span class="arrow" aria-hidden="true">→</span></a></div></div></section>
 <section class="section home-scenes" aria-labelledby="scenes-title"><div class="wrap">{prose("h2", PAGES[1][2], 'class="section-title" id="scenes-title"')}<div class="scene-grid">{scene_cards}</div></div></section>

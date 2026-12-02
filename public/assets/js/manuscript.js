@@ -4,6 +4,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
   const aboutHighlights = new Map($$('[data-doc-about] .block-body p > .reading-highlight').map(mark => [mark.closest('article').id, mark]));
+  const whyHighlights = new Map($$('#main > section[data-body-highlight]').map(section => [section.id, section.dataset.bodyHighlight]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let inFlight = false, previous = '', decoration = [];
   const normal = text => text.replace(/\s+/g, '');
@@ -109,6 +110,14 @@
     });
     return list;
   }
+  function highlightParagraph(host, highlight) {
+    const phrase = highlight.textContent;
+    const text = $$('p', host).flatMap(node => [...node.childNodes]).find(node => node.nodeType === Node.TEXT_NODE && node.data.includes(phrase));
+    if (!text) return;
+    const match = text.splitText(text.data.indexOf(phrase));
+    match.splitText(phrase.length);
+    match.replaceWith(highlight);
+  }
   function about(data) {
     const host = $('[data-doc-about] .wrap'); if (!host) return;
     const fragment = document.createDocumentFragment();
@@ -136,15 +145,7 @@
         });
       } else paras(body,block.paragraphs);
       const highlight = aboutHighlights.get(block.id);
-      if (highlight) {
-        const phrase = highlight.textContent;
-        const text = $$('p', body).flatMap(node => [...node.childNodes]).find(node => node.nodeType === Node.TEXT_NODE && node.data.includes(phrase));
-        if (text) {
-          const match = text.splitText(text.data.indexOf(phrase));
-          match.splitText(phrase.length);
-          match.replaceWith(highlight.cloneNode(true));
-        }
-      }
+      if (highlight) highlightParagraph(body, highlight.cloneNode(true));
       article.append(head,body); fragment.append(article);
     }); host.replaceChildren(fragment); toc(data.blocks);
   }
@@ -270,6 +271,8 @@
       left.append(heading('h2',block.title,'section-title',id));
       if(index===0){if(surveys)left.append(surveys);paras(right,block.paragraphs);}
       else {if(index===2 && recommendations)left.append(recommendations);whyParagraphs(right,block);}
+      const phrase = whyHighlights.get(block.id);
+      if (phrase) highlightParagraph(right, elem('span', 'reading-highlight reading-highlight--yellow reading-highlight--straight', phrase));
       grid.append(left,right);
       wrap.append(grid);
       if(block.photo){
