@@ -336,6 +336,7 @@ button:disabled { cursor: default; opacity: .45; }
 .scene-selector button[aria-controls="service"][aria-selected="true"] { background: var(--color-yellow); border-color: var(--color-yellow); color: var(--color-on-yellow); }
 .scene-selector button[aria-controls="public"][aria-selected="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-base); }
 .scene-panel { scroll-margin-top: 180px; }
+.scene-panel:focus { outline: none; }
 .scene-panel + .scene-panel { margin-top: 48px; }
 .js .scene-panel { margin-top: 0; }
 .section[aria-labelledby="comparison-title"] { padding-block-start: clamp(32px, 5vw, 56px); }
@@ -378,6 +379,25 @@ button:disabled { cursor: default; opacity: .45; }
 .scene-comparison > .scene-case-title:hover, .scene-case-toggle:hover, .scene-case-toggle:focus-visible { background: var(--scene-open-background, var(--color-pink-soft)); }
 .scene-comparison > .scene-case-copy { margin-top: 0; padding: 28px 24px; max-width: none; border-top: 1px solid var(--color-line); }
 .scene-case-copy > p, .scene-case-copy > ul, .scene-case-copy > ol { max-width: var(--reading-max); }
+.scene-case-copy a {
+  color: color-mix(in srgb, var(--color-ink) 80%, white);
+  font-size: .9em;
+  text-decoration: none;
+}
+.scene-case-copy a::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: .4em;
+  vertical-align: -.15em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' d='M10 8l3-3a4.2 4.2 0 0 1 6 6l-3 3M14 16l-3 3a4.2 4.2 0 0 1-6-6l3-3m1 5 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.scene-case-copy a:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+  background-color: var(--scene-open-background, var(--color-pink-soft));
+}
 .scene-case-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 32px; padding: 28px 24px; border-top: 1px solid var(--color-line); }
 .scene-case-body > .scene-case-copy { min-width: 0; margin: 0; }
 .scene-case-illustration { display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; place-self: center; }
