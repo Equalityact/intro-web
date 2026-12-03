@@ -403,7 +403,6 @@ resources_body += f'''<section class="section" id="library"><div class="wrap"><u
 <section class="section soft" id="info" aria-labelledby="info-title"><div class="wrap">{prose("h2", "정보", 'class="section-title" id="info-title"')}
 <table class="info-table"><tbody>
   <tr data-site-credit><th scope="row">제작</th><td>{prose("span", "차별금지법제정연대")}, <a class="credit-link" href="https://www.instagram.com/dotori_labs/" {EXT}>{prose("span", COPY["site_credits"]["production"])}</a></td></tr>
-  <tr data-site-credit><th scope="row">{COPY["site_credits"]["illustration_label"]}</th><td><a class="credit-link" href="https://www.instagram.com/hamsoosee_note/" {EXT}>{prose("span", COPY["site_credits"]["illustration"])}</a></td></tr>
   <tr><th scope="row">홈페이지</th><td><div class="info-links">{external(LINKS["home"], "equalityact.kr", "info-link")}</div></td></tr>
   <tr><th scope="row">후원 계좌</th><td><div class="info-links">{external(LINKS["donate"], "후원하기", "info-link")}{prose("span", "우리은행 1006‒201‒507617 차별금지법제정연대")}</div></td></tr>
   <tr><th scope="row">SNS</th><td><div class="info-social">{"".join(f'<a href="{h(LINKS[key])}" aria-label="{label}" {EXT}><span class="social-icon social-icon--{key}" aria-hidden="true"></span></a>' for key, label in (("facebook", "페이스북"), ("instagram", "인스타그램"), ("twitter", "X")))}</div></td></tr>
