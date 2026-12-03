@@ -356,7 +356,7 @@ def qa_item(index, question, preview=True):
 question_list = "".join(qa_item(index, question) for index, question in enumerate(COPY["questions"], 1))
 home_questions = "".join(qa_item(index, question, preview=False) for index, question in enumerate(COPY["questions"][:5], 1))
 qna_body = page_hero("qna.html") + f'''<section class="section"><div class="wrap">
-  <div class="faq-toolbar" hidden><div class="field"><label for="faq-search">질문 검색</label><input type="search" id="faq-search" aria-controls="faq-list" aria-describedby="faq-count"></div><button class="btn small" type="button" id="faq-expand" aria-controls="faq-list" aria-expanded="false">모두 펼치기 <span aria-hidden="true">+</span></button></div>
+  <div class="faq-toolbar" hidden><div class="field"><label for="faq-search">질문 검색</label><input type="search" id="faq-search" placeholder="질문을 입력하세요" aria-controls="faq-list" aria-describedby="faq-count"></div><button class="btn small" type="button" id="faq-expand" aria-controls="faq-list" aria-expanded="false">모두 펼치기 <span aria-hidden="true">+</span></button></div>
   <p class="faq-count" id="faq-count" role="status" aria-live="polite">질문 {len(COPY["questions"])}개</p>
   <div id="faq-list">{question_list}</div><p class="empty" id="faq-empty" hidden>검색 결과 없음</p>
 </div></section>'''

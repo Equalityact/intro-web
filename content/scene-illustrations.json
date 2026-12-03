@@ -5,10 +5,10 @@
     "height": 3105,
     "alt": "여러 동료가 함께 회의하고 일하는 사무실",
     "cases": [
-      { "src": "/assets/images/scenes/work-cases/2.png", "width": 976, "height": 1103, "alt": "청소 도구와 수레를 든 인물" },
+      { "src": "/assets/images/scenes/work-cases/4.png", "width": 1175, "height": 1091, "alt": "휠체어에 앉아 손을 드는 인물" },
       { "src": "/assets/images/scenes/work-cases/1.png", "width": 788, "height": 1187, "alt": "안경을 쓰고 책을 읽는 인물" },
       { "src": "/assets/images/scenes/work-cases/3.png", "width": 634, "height": 881, "alt": "검은 모자를 쓰고 노트북을 보는 인물" },
-      { "src": "/assets/images/scenes/work-cases/4.png", "width": 1175, "height": 1091, "alt": "휠체어에 앉아 손을 드는 인물" },
+      { "src": "/assets/images/scenes/work-cases/2.png", "width": 976, "height": 1103, "alt": "청소 도구와 수레를 든 인물" },
       { "src": "/assets/images/scenes/work-cases/5.png", "width": 1034, "height": 1273, "alt": "줄무늬 옷을 입고 노트북을 사용하는 인물" },
       { "src": "/assets/images/scenes/work-cases/6.png", "width": 754, "height": 1273, "alt": "의자에 앉아 서류를 든 인물" }
     ]

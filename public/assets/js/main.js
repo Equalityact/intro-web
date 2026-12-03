@@ -31,6 +31,25 @@
       });
     });
   }
+  function breakSceneSentences() {
+    $$('.scene-area-details > .reading p').forEach(paragraph => {
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const sentences = node.textContent.split(/(?<=[.!?。])\s+(?=\S)/u);
+        if (sentences.length < 2) return;
+        const fragment = document.createDocumentFragment();
+        sentences.forEach((sentence, index) => {
+          if (index) fragment.append(document.createElement('br'));
+          fragment.append(document.createTextNode(sentence));
+        });
+        node.replaceWith(fragment);
+      });
+    });
+  }
+  breakSceneSentences();
+  document.addEventListener('manuscript:updated', breakSceneSentences);
   spaceBodyBreaks();
   document.addEventListener('manuscript:updated', spaceBodyBreaks);
   let timelineFrame = 0;
