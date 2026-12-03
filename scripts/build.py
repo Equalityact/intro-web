@@ -124,6 +124,10 @@ def layout(filename, title, description, body):
         section_menu = f'''<nav class="section-jump" aria-label="메인 페이지 섹션">
   <ol id="home-section-links">{section_links}</ol>
 </nav>'''
+    social_links = "".join(
+        f'<a href="{h(LINKS[key])}" aria-label="{label}" {EXT}><span class="social-icon social-icon--{key}" aria-hidden="true"></span></a>'
+        for key, label in (("facebook", "페이스북"), ("instagram", "인스타그램"), ("twitter", "X"))
+    )
     return f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -157,10 +161,10 @@ def layout(filename, title, description, body):
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
   {prose("p", HOME["name"], 'class="footer-name"')}
   <dl class="footer-info">
-    <dt>제작</dt><dd>{prose("span", "차별금지법제정연대")} · {external(LINKS["home"], "홈페이지")}</dd>
-    <dt>SNS</dt><dd>{external(LINKS["facebook"], "페이스북")} · {external(LINKS["instagram"], "인스타그램")} · {external(LINKS["twitter"], "트위터")}</dd>
+    <dt>제작</dt><dd>{prose("span", "차별금지법제정연대")} · {external(LINKS["home"], "equalityact.kr", "footer-button")}</dd>
+    <dt>SNS</dt><dd class="footer-social">{social_links}</dd>
     <dt>이메일</dt><dd><a href="mailto:equalact2017@gmail.com">{prose("span", "equalact2017@gmail.com")}</a></dd>
-    <dt>후원</dt><dd>{prose("span", "우리은행 1006‒201‒507617 차별금지법제정연대")}</dd>
+    <dt>후원</dt><dd>{external(LINKS["donate"], "후원하기", "footer-button")}{prose("span", "우리은행 1006‒201‒507617 차별금지법제정연대")}</dd>
   </dl>
 </div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -398,10 +402,11 @@ resources_body = page_hero("resources.html")
 resources_body += f'''<section class="section" id="library"><div class="wrap"><ul class="resource-list" data-doc-resources>{resource_items}</ul></div></section>
 <section class="section soft" id="info" aria-labelledby="info-title"><div class="wrap">{prose("h2", "정보", 'class="section-title" id="info-title"')}
 <table class="info-table"><tbody>
-  <tr><th scope="row">제작</th><td>{prose("span", "차별금지법제정연대")}</td></tr>
+  <tr data-site-credit><th scope="row">제작</th><td>{prose("span", "차별금지법제정연대")}, <a class="credit-link" href="https://www.instagram.com/dotori_labs/" {EXT}>{prose("span", COPY["site_credits"]["production"])}</a></td></tr>
+  <tr data-site-credit><th scope="row">{COPY["site_credits"]["illustration_label"]}</th><td><a class="credit-link" href="https://www.instagram.com/hamsoosee_note/" {EXT}>{prose("span", COPY["site_credits"]["illustration"])}</a></td></tr>
   <tr><th scope="row">홈페이지</th><td><div class="info-links">{external(LINKS["home"], "equalityact.kr", "info-link")}</div></td></tr>
   <tr><th scope="row">후원 계좌</th><td><div class="info-links">{external(LINKS["donate"], "후원하기", "info-link")}{prose("span", "우리은행 1006‒201‒507617 차별금지법제정연대")}</div></td></tr>
-  <tr><th scope="row">SNS</th><td><div class="info-links">{external(LINKS["facebook"], "페이스북 @equalact2017", "info-link")}{external(LINKS["instagram"], "인스타그램 @equalityact_allpeople", "info-link")}{external(LINKS["twitter"], "트위터 @equalact", "info-link")}</div></td></tr>
+  <tr><th scope="row">SNS</th><td><div class="info-social">{"".join(f'<a href="{h(LINKS[key])}" aria-label="{label}" {EXT}><span class="social-icon social-icon--{key}" aria-hidden="true"></span></a>' for key, label in (("facebook", "페이스북"), ("instagram", "인스타그램"), ("twitter", "X")))}</div></td></tr>
   <tr><th scope="row">이메일</th><td>{prose("span", "equalact2017@gmail.com")}</td></tr>
   <tr><th scope="row">뉴스레터</th><td><div class="info-links">{external(LINKS["newsletter"], "구독하기", "info-link")}</div></td></tr>
 </tbody></table></div></section>'''

@@ -50,6 +50,18 @@
   }
   breakSceneSentences();
   document.addEventListener('manuscript:updated', breakSceneSentences);
+  function formatCurrentAssemblyBill() {
+    const period = document.querySelector('[data-timeline] #p22');
+    if (!period) return;
+    const walker = document.createTreeWalker(period, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      node.textContent = node.textContent.replace(/(?<![｢「⌈])평등에 관한 법률안(?![｣」⌋])/gu, '｢평등에 관한 법률안｣');
+    });
+  }
+  formatCurrentAssemblyBill();
+  document.addEventListener('manuscript:updated', formatCurrentAssemblyBill);
   spaceBodyBreaks();
   document.addEventListener('manuscript:updated', spaceBodyBreaks);
   let timelineFrame = 0;

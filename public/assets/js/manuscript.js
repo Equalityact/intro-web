@@ -391,10 +391,29 @@
     });host.replaceChildren(fragment);
   }
   function information(items) {
-    const body=$('.info-table tbody');if(body){const fragment=document.createDocumentFragment();items.forEach(item=>{
+    const body=$('.info-table tbody');if(body){
+      const credits=$$('[data-site-credit]',body).map(row=>row.cloneNode(true));
+      const fragment=document.createDocumentFragment();
+      fragment.append(...credits);
+      items.filter(item=>!credits.length || !['제작','일러스트'].includes(item.label)).forEach(item=>{
       const newsletter=['뉴스레터','뉴스레터 구독하기'].includes(item.label);
       const row=elem('tr'),label=elem('th','',newsletter?'뉴스레터':item.label),cell=elem('td');label.scope='row';
-      if(item.label==='이메일')cell.textContent=item.paragraph.text;
+      if(item.label==='SNS'){
+        const icons=elem('div','info-social');
+        item.paragraph.links.forEach(source=>{
+          const host=new URL(source.url).hostname;
+          const brand=host.endsWith('facebook.com')?'facebook':host.endsWith('instagram.com')?'instagram':host==='x.com'||host.endsWith('twitter.com')?'twitter':null;
+          const a=link(source.url,source.text);
+          if(brand){
+            a.setAttribute('aria-label',brand==='twitter'?'X':source.text);
+            const icon=elem('span',`social-icon social-icon--${brand}`);
+            icon.setAttribute('aria-hidden','true');a.replaceChildren(icon);
+          }
+          icons.append(a);
+        });
+        cell.append(icons);
+      }
+      else if(item.label==='이메일')cell.textContent=item.paragraph.text;
       else {
         const content=elem('div','info-links');
         if(newsletter && item.paragraph.links.length)content.append(link(item.paragraph.links[0].url,'구독하기','info-link'));
@@ -403,7 +422,30 @@
       }
       row.append(label,cell);fragment.append(row);
     });body.replaceChildren(fragment);}
-    const footer=$('.footer-info');if(footer){const fragment=document.createDocumentFragment();items.filter(item=>['제작','홈페이지','SNS','이메일','후원 계좌'].includes(item.label)).forEach(item=>{const dt=elem('dt','',item.label),dd=elem('dd');addRuns(dd,item.paragraph.text,item.paragraph.links);if(item.label==='이메일'&&!item.paragraph.links.length){dd.replaceChildren(link(`mailto:${item.paragraph.text}`,item.paragraph.text));}fragment.append(dt,dd);});footer.replaceChildren(fragment);}
+    const footer=$('.footer-info');if(footer){const fragment=document.createDocumentFragment();items.filter(item=>['제작','홈페이지','SNS','이메일','후원 계좌'].includes(item.label)).forEach(item=>{const dt=elem('dt','',item.label),dd=elem('dd');addRuns(dd,item.paragraph.text,item.paragraph.links);if(item.label==='SNS'){
+          const anchors=$$('a',dd);
+          if(anchors.length){
+            dd.classList.add('footer-social');
+            anchors.forEach(a=>{
+              const host=new URL(a.href).hostname;
+              const brand=host.endsWith('facebook.com')?'facebook':host.endsWith('instagram.com')?'instagram':host==='x.com'||host.endsWith('twitter.com')?'twitter':null;
+              if(brand){
+                a.setAttribute('aria-label',brand==='twitter'?'X':a.textContent.trim());
+                const icon=elem('span',`social-icon social-icon--${brand}`);
+                icon.setAttribute('aria-hidden','true');a.replaceChildren(icon);
+              }
+            });
+            dd.replaceChildren(...anchors);
+          }
+        }
+        if(['제작','홈페이지','후원 계좌'].includes(item.label)){
+          $$('a',dd).forEach(a=>{
+            a.classList.add('footer-button');
+            if(item.label==='홈페이지')a.textContent=new URL(a.href).hostname;
+            if(item.label==='후원 계좌')a.textContent='후원하기';
+          });
+        }
+        if(item.label==='이메일'&&!item.paragraph.links.length){dd.replaceChildren(link(`mailto:${item.paragraph.text}`,item.paragraph.text));}fragment.append(dt,dd);});footer.replaceChildren(fragment);}
     const rows=new Map(items.map(item=>[item.label==='뉴스레터'?'뉴스레터 구독하기':item.label,item.paragraph]));
     for(const [selector,label] of [['[data-share] + a','후원 계좌'],['.join-path:nth-child(2) a','뉴스레터 구독하기'],['.join-path:nth-child(3) a','후원 계좌']]) {
       // The leaflet form is a separate main-page setting, never the donation URL.
